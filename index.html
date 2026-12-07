@@ -993,15 +993,24 @@
   })();
 
   let ytBox = null;
-  function ytStart() {
+  // YouTube darf ohne Geste nur stumm starten: beim Laden stumm abspielen, beim ersten Tipp/Klick/Tastendruck Ton an
+  let ytFrame = null, ytMuted = false;
+  function ytCmd(func) { try { ytFrame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*'); } catch (e) {} }
+  function ytUnmute() {
+    if (!ytFrame || !ytMuted) return;
+    ytMuted = false;
+    [0, 600, 1800].forEach((ms) => setTimeout(() => { ytCmd('unMute'); ytCmd('playVideo'); }, ms));
+  }
+  function ytStart(muted) {
     if (ytBox) return;
     ytBox = document.createElement('div'); ytBox.className = 'yt';
     const f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + YT_ID + '?autoplay=1&loop=1&playlist=' + YT_ID + '&rel=0';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + YT_ID + '?autoplay=1&loop=1&playlist=' + YT_ID + '&rel=0&enablejsapi=1&playsinline=1' + (muted ? '&mute=1' : '');
+    ytFrame = f; ytMuted = !!muted;
     f.allow = 'autoplay; encrypted-media'; f.title = 'Paulebalooza Soundtrack';
     ytBox.appendChild(f); document.body.appendChild(ytBox);
   }
-  function ytStop() { if (ytBox) { ytBox.remove(); ytBox = null; } }
+  function ytStop() { if (ytBox) { ytBox.remove(); ytBox = null; ytFrame = null; ytMuted = false; } }
 
   const musicBtn = $('music');
   function musicApply() {
@@ -1020,9 +1029,10 @@
   musicBtn.setAttribute('aria-pressed', String(state.music));
   musicBtn.textContent = state.music ? 'MUSIC: ON' : 'MUSIC: OFF';
   if (state.music) {
-    const firstGesture = () => { if (state.music && !synth.playing && !ytBox) musicApply(); };
+    const firstGesture = () => { if (!state.music) return; if (ytBox) ytUnmute(); else if (!synth.playing) musicApply(); };
     let early = false;
     try { if (inArtifact) { getCtx(); early = audio.state === 'running'; } } catch (e) {}
+    if (!inArtifact) ytStart(true);
     if (early) musicApply();
     else {
       document.addEventListener('pointerdown', firstGesture, { once: true });
