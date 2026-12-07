@@ -1578,7 +1578,7 @@
     }
     function snake(dt) {
       S.acc += dt;
-      const iv = Math.max(.1, .17 - S.n * .0028);
+      const iv = Math.max(.125, .2125 - S.n * .0035);
       while (S.acc >= iv && scene === 'snake' && !lines.length) {
         S.acc -= iv;
         while (dirQ.length) { const d = DIRS[dirQ.shift()]; if (d[0] !== -S.dir[0] || d[1] !== -S.dir[1]) { S.dir = d; break; } }
