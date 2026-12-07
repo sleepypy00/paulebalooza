@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Paulebalooza · 11.–13. Dezember 2026 · Prag — NDA unterschreiben, Ticket drucken.">
+<meta name="description" content="Paulebalooza ist ausverkauft. Für PAUL 30 gibt es noch Tickets: Arcade-Game durchspielen, unterschreiben, Ticket drucken.">
 <title>Paulebalooza Arcade</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -375,6 +375,130 @@
   .after p b { color: var(--cream); font-weight: 600; }
   .after .actions { justify-content: center; }
 
+  /* ---------- Sold Out + Event 2 (Rätsel) ---------- */
+  .so-stamp, .so-note { display: none; }
+  .soldout #nda .p-body, .soldout .submit { display: none; }
+  .soldout #nda .p-title, .soldout #nda .p-eyebrow, .soldout #nda .p-sub { opacity: .4; }
+  .soldout .so-stamp {
+    display: block; position: absolute; right: 20px; top: 50%; transform: translateY(-50%) rotate(-9deg);
+    font-family: var(--arcade); font-size: clamp(.85rem, 4.2vw, 1.3rem); letter-spacing: .08em; color: #FF4B5C;
+    border: 4px solid #FF4B5C; padding: 12px 14px; background: rgba(6,4,11,.86); box-shadow: 0 0 24px rgba(224,22,43,.5);
+  }
+  .soldout .so-note { display: block; padding: 22px 28px 24px; font-size: .95rem; }
+  .so-note p { margin: 0; }
+  .so-note .so-next { font-family: var(--arcade); font-size: .5rem; letter-spacing: .1em; line-height: 2; color: var(--pink-deep); margin-top: 12px; }
+  .t-logo b { font-weight: inherit; }
+
+  .t-sig { margin: 16px 0 0; border-bottom: 1px solid var(--rule); }
+  .t-sig span { display: block; font-family: var(--arcade); font-size: .46rem; letter-spacing: .1em; color: var(--ink-soft); }
+  .t-sig img { display: block; height: 56px; width: auto; max-width: 100%; mix-blend-mode: multiply; }
+  .quest .paper { margin-top: 6px; }
+  .quest .paper .lnk { color: var(--pink-deep); margin-top: 0; }
+  .quest .paper .p-title { overflow-wrap: anywhere; font-size: clamp(1.3rem, 5.4vw, 2rem); }
+  .q-go { margin-top: 30px; text-align: center; }
+  .q-go .actions { justify-content: center; }
+
+  .quest { margin-top: 56px; }
+  .q-card {
+    position: relative; background: var(--panel); border: 2px solid var(--cyan);
+    box-shadow: 0 26px 60px rgba(0,0,0,.65), 8px 8px 0 var(--cyan-deep);
+  }
+  .q-card.shake { animation: qshake .32s; }
+  @keyframes qshake { 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+  .q-head { padding: 26px 28px 22px; border-bottom: 2px solid var(--line); }
+  .q-eyebrow { font-family: var(--arcade); font-size: .5rem; letter-spacing: .1em; line-height: 2; color: var(--yellow); margin: 0 0 12px; }
+  .q-title {
+    font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 6.4vw, 2.5rem); line-height: 1; margin: 0;
+    color: var(--cyan); transform: skewX(-6deg); text-shadow: 3px 3px 0 var(--cyan-deep); overflow-wrap: anywhere;
+  }
+  .q-sub { margin: 12px 0 0; color: var(--cream); font-size: .95rem; }
+  .q-lead { margin: 6px 0 0; color: var(--muted); font-size: .9rem; }
+  .q-body { padding: 26px 28px 30px; }
+  .q-steps { list-style: none; display: flex; gap: 8px; padding: 0; margin: 0 0 24px; }
+  .q-steps li { flex: 1; height: 10px; background: #2B2142; }
+  .q-steps li.ok { background: var(--green); box-shadow: 0 0 10px rgba(78,255,154,.5); }
+  .q-steps li.now { background: var(--yellow); animation: blink 1s steps(1) infinite; }
+  .q-no { font-family: var(--arcade); font-size: .56rem; letter-spacing: .1em; line-height: 2; color: var(--pink); margin: 0 0 12px; }
+  .q-text { font-size: 1.05rem; line-height: 1.65; color: var(--cream); margin: 0 0 22px; }
+  .q-label { font-family: var(--arcade); font-size: .46rem; letter-spacing: .1em; color: var(--muted); display: block; margin: 0 0 8px; }
+  .q-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: stretch; }
+  .q-input {
+    flex: 1 1 200px; min-width: 0; font: inherit; font-size: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
+    background: #0B0714; color: var(--cream); border: 2px solid var(--line); padding: 12px 14px;
+  }
+  .q-input::placeholder { color: #7D6FA0; font-weight: 400; text-transform: none; letter-spacing: 0; }
+  .q-input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(48,227,227,.25); }
+  .q-hint { color: var(--yellow); font-size: .9rem; margin: 12px 0 0; }
+  .quest .lnk { color: var(--cyan); margin-top: 16px; }
+  .quest .lnk:focus-visible { outline-color: var(--cyan); }
+  @media (max-width: 520px) {
+    .q-head { padding: 22px 18px 20px; }
+    .q-body { padding: 22px 18px 26px; }
+    .q-card { box-shadow: 0 26px 60px rgba(0,0,0,.65), 5px 5px 0 var(--cyan-deep); }
+    .soldout .so-note { padding: 20px 18px 22px; }
+    .soldout .so-stamp { right: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .q-steps li.now, .q-card.shake { animation: none; } }
+
+  /* ---------- Arcade-Game (Handheld-Overlay) ---------- */
+  #q-play .actions { justify-content: center; padding: 8px 0; }
+  #q-start { font-size: .9rem; padding: 20px 34px; }
+  .gb {
+    position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; overflow: hidden;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(6,4,11,.96); touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  }
+  .gb-shell {
+    width: min(400px, 100%, calc((100vh - 300px) / .9 + 68px));
+    width: min(400px, 100%, calc((100dvh - 300px) / .9 + 68px));
+    min-width: 264px; padding: 12px 16px 18px;
+    background: linear-gradient(#2B2142, #1A1230); border: 2px solid #4D3C74; border-radius: 14px 14px 46px 14px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.7), 6px 6px 0 var(--pink-deep);
+  }
+  .gb-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .gb-brand { font-family: var(--arcade); font-size: .56rem; letter-spacing: .1em; color: var(--cyan); }
+  .gb-x { font-family: var(--arcade); font-size: .6rem; color: var(--cream); background: none; border: 2px solid var(--line); width: 34px; height: 34px; padding: 0; cursor: pointer; }
+  .gb-x:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+  .gb-bezel { background: #0B0714; border-radius: 8px 8px 28px 8px; padding: 10px 18px; }
+  .gb-screen { position: relative; aspect-ratio: 160 / 144; background: #9BBC0F; overflow: hidden; font-family: var(--arcade); font-size: calc(var(--u, 2px) * 6.5); color: #0F380F; }
+  .gb-screen:focus { outline: none; }
+  .gb-screen canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+  .gb-dlg {
+    position: absolute; left: 3%; right: 3%; bottom: 3%; min-height: calc(var(--u, 2px) * 40);
+    background: #9BBC0F; border: var(--u, 2px) solid #0F380F; box-shadow: inset 0 0 0 var(--u, 2px) #8BAC0F;
+    padding: calc(var(--u, 2px) * 4) calc(var(--u, 2px) * 5) calc(var(--u, 2px) * 8); line-height: 1.55;
+  }
+  .gb-dlg p { margin: 0; overflow-wrap: break-word; }
+  .gb-more { position: absolute; right: calc(var(--u, 2px) * 4); bottom: calc(var(--u, 2px) * 2); font-size: .8em; animation: blink .8s steps(1) infinite; }
+  .gb-banner {
+    position: absolute; left: 0; right: 0; top: 14%; text-align: center; line-height: 1.6;
+    background: #9BBC0F; border-block: var(--u, 2px) solid #0F380F; padding: calc(var(--u, 2px) * 3) calc(var(--u, 2px) * 2);
+  }
+  .gb-pad { display: flex; justify-content: space-between; align-items: center; padding: 20px 4px 4px; }
+  .gb-dpad { display: grid; grid-template-columns: repeat(3, 40px); grid-template-rows: repeat(3, 40px); }
+  .gb-dpad button, .gb-dpad .m { background: #0B0714; border: 0; padding: 0; position: relative; }
+  .gb-dpad button { cursor: pointer; touch-action: none; }
+  .gb-dpad .u { grid-area: 1 / 2; border-radius: 8px 8px 0 0; }
+  .gb-dpad .l { grid-area: 2 / 1; border-radius: 8px 0 0 8px; }
+  .gb-dpad .m { grid-area: 2 / 2; }
+  .gb-dpad .r { grid-area: 2 / 3; border-radius: 0 8px 8px 0; }
+  .gb-dpad .d { grid-area: 3 / 2; border-radius: 0 0 8px 8px; }
+  .gb-dpad button::after { content: ''; position: absolute; left: 50%; top: 50%; border: 6px solid transparent; }
+  .gb-dpad .u::after { border-bottom-color: #7D6FA0; transform: translate(-50%, -80%); }
+  .gb-dpad .d::after { border-top-color: #7D6FA0; transform: translate(-50%, -20%); }
+  .gb-dpad .l::after { border-right-color: #7D6FA0; transform: translate(-80%, -50%); }
+  .gb-dpad .r::after { border-left-color: #7D6FA0; transform: translate(-20%, -50%); }
+  .gb-dpad button.on { background: #3A2B5C; }
+  .gb-ab { display: flex; gap: 12px; transform: rotate(-18deg); }
+  .gb-ab button {
+    width: 56px; height: 56px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; touch-action: none;
+    background: var(--pink); color: #15051A; font-family: var(--arcade); font-size: .8rem; box-shadow: 0 5px 0 var(--pink-deep);
+  }
+  .gb-ab button.on { transform: translateY(4px); box-shadow: 0 1px 0 var(--pink-deep); }
+  .gb-keys { text-align: center; font-size: .68rem; color: var(--muted); margin: 12px 0 0; }
+  @media (hover: none) { .gb-keys { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .gb-more { animation: none; } }
+
   .foot { margin-top: 72px; text-align: center; font-size: .82rem; color: var(--muted); }
   .foot .lbl { font-family: var(--arcade); font-size: .52rem; letter-spacing: .1em; color: var(--pink); display: block; margin-bottom: 8px; }
   .foot a { color: var(--cyan); text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -393,122 +517,6 @@
     .grid, .insert .coin, .led.busy, .printing .head, #music[aria-pressed="true"]::after { animation: none; }
     .printing .ticket { animation-duration: 3.3s; animation-timing-function: ease-out; }
     .ticket.torn { animation-duration: .2s; }
-  }
-
-  /* ---------- Attract Mode / Title Screen ---------- */
-  .title {
-    position: fixed; inset: 0; z-index: 20; background: var(--ground);
-    display: grid; place-items: center; text-align: center; cursor: pointer; overflow: hidden;
-    animation: boot .9s steps(6) both;
-  }
-  .title::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, rgba(193,59,255,.28), rgba(255,45,149,.08) 45%, transparent 70%); }
-  .title::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.22) 2px 4px); }
-  @keyframes boot {
-    0% { transform: scaleY(.004) scaleX(1.2); filter: brightness(4); }
-    40% { transform: scaleY(.02) scaleX(1.1); filter: brightness(3); }
-    70% { transform: scale(1); filter: brightness(1.6); }
-    100% { transform: scale(1); filter: brightness(1); }
-  }
-  .title.off { animation: shutdown .55s steps(5) forwards; pointer-events: none; }
-  @keyframes shutdown {
-    0% { transform: scale(1); filter: brightness(1.2); opacity: 1; }
-    60% { transform: scaleY(.01) scaleX(1.3); filter: brightness(5); opacity: 1; }
-    100% { transform: scale(0); opacity: 0; }
-  }
-  .t-inner { position: relative; z-index: 1; display: grid; justify-items: center; gap: 20px; padding: 24px; width: min(640px, 100%); }
-  .t-inner .logo { transform: skewX(-7deg) scale(.86); }
-  .t-grid {
-    position: absolute; left: -50%; right: -50%; bottom: -14%; height: 46%;
-    background-image: linear-gradient(to right, rgba(48,227,227,.35) 2px, transparent 2px), linear-gradient(to bottom, rgba(48,227,227,.35) 2px, transparent 2px);
-    background-size: 90px 90px; transform: perspective(520px) rotateX(63deg); transform-origin: 50% 0;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%); mask-image: linear-gradient(to bottom, transparent, #000 35%);
-    animation: gridmove 1.6s linear infinite;
-  }
-  .t-sub { font-family: var(--arcade); font-size: clamp(.55rem, 2.2vw, .74rem); color: var(--cyan); letter-spacing: .1em; line-height: 2.2; text-shadow: 0 0 10px rgba(48,227,227,.5); }
-  .t-press { font-family: var(--arcade); font-size: clamp(.72rem, 2.8vw, 1rem); color: var(--yellow); animation: blink 1s steps(1) infinite; text-shadow: 0 0 14px rgba(255,210,63,.6); margin-top: 6px; }
-  .hiscore {
-    font-family: var(--arcade); font-size: clamp(.48rem, 2vw, .64rem); color: var(--cream); line-height: 2.5; letter-spacing: .08em;
-    border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); padding: 8px 26px; margin-top: 4px;
-  }
-  .hiscore div { display: grid; grid-template-columns: 4.5em 7em 1fr; gap: 18px; text-align: left; }
-  .hiscore div:first-child { color: var(--cyan); }
-  .hiscore b { color: var(--pink); font-weight: 400; }
-  .hiscore div:nth-child(2) b { color: var(--yellow); animation: blink 1.4s steps(1) infinite; }
-  .t-coin {
-    position: absolute; left: 50%; top: -60px; width: 24px; height: 24px; border-radius: 50%; z-index: 2;
-    background: var(--yellow); box-shadow: inset -5px -5px 0 #D9A41C, 0 0 12px rgba(255,210,63,.7); transform: translateX(-50%); opacity: 0;
-  }
-  .title.coin .t-coin { animation: coindrop .6s cubic-bezier(.4, 0, 1, 1) forwards; }
-  @keyframes coindrop { 0% { opacity: 1; top: -40px; transform: translateX(-50%) rotateY(0); } 100% { opacity: 1; top: 56%; transform: translateX(-50%) rotateY(900deg) scale(.3); } }
-  .t-copy { position: absolute; left: 0; right: 0; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); font-family: var(--arcade); font-size: .46rem; letter-spacing: .12em; color: var(--muted); z-index: 1; }
-
-  /* ---------- Ticker ---------- */
-  .ticker {
-    overflow: hidden; margin: -24px 0 48px; background: rgba(255,45,149,.06);
-    border-bottom: 2px solid var(--line);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  }
-  .ticker .track { display: flex; width: max-content; padding: 11px 0; animation: ticker 34s linear infinite; }
-  .ticker .half { display: flex; }
-  .ticker span { font-family: var(--arcade); font-size: .56rem; letter-spacing: .12em; color: var(--pink); white-space: nowrap; padding-right: 44px; }
-  .ticker span::before { content: ''; display: inline-block; width: .55em; height: .55em; background: var(--yellow); transform: rotate(45deg); margin-right: 16px; vertical-align: 1px; }
-  @keyframes ticker { to { transform: translateX(-50%); } }
-
-  /* ---------- Logo-Glitch, CRT-Rollbalken, Pulse ---------- */
-  .logo.glitch .word span { animation: glitch .32s steps(3) 1; }
-  @keyframes glitch {
-    0% { transform: translate(-4px, 0); filter: drop-shadow(4px 0 var(--cyan)) drop-shadow(-4px 0 var(--pink)); }
-    50% { transform: translate(4px, -2px); filter: drop-shadow(-5px 0 var(--cyan)) drop-shadow(5px 0 var(--pink)); }
-    100% { transform: none; filter: none; }
-  }
-  .crt::before {
-    content: ''; position: absolute; left: 0; right: 0; height: 140px; top: -160px;
-    background: linear-gradient(to bottom, transparent, rgba(255,255,255,.05), transparent);
-    animation: roll 9s linear infinite;
-  }
-  @keyframes roll { to { top: 110%; } }
-  .btn.cyan:not(:disabled) { animation: pulse 1.4s ease-in-out infinite; }
-  @keyframes pulse {
-    0%, 100% { box-shadow: 5px 5px 0 var(--cyan-deep), 0 0 0 rgba(48,227,227,0); }
-    50% { box-shadow: 5px 5px 0 var(--cyan-deep), 0 0 26px rgba(48,227,227,.6); }
-  }
-  .fx { position: fixed; inset: 0; z-index: 6; pointer-events: none; }
-
-  /* ---------- Stempel, Shake, Ticket-Shimmer, High Score ---------- */
-  .stamp-ok {
-    position: absolute; left: 50%; top: 46%; z-index: 3; pointer-events: none;
-    transform: translate(-50%, -50%) rotate(-12deg) scale(4); opacity: 0;
-    border: 5px solid var(--red); color: var(--red); mix-blend-mode: multiply;
-    font-family: var(--arcade); font-size: clamp(1rem, 5vw, 1.7rem); letter-spacing: .12em; line-height: 1.5;
-    padding: 14px 22px; text-align: center;
-  }
-  .stamp-ok small { display: block; font-size: .4em; letter-spacing: .22em; }
-  .paper.stamped .stamp-ok { animation: slam .5s cubic-bezier(.2, 1.4, .4, 1) forwards; }
-  @keyframes slam {
-    0% { opacity: 0; transform: translate(-50%, -50%) rotate(-12deg) scale(4); }
-    60% { opacity: .95; transform: translate(-50%, -50%) rotate(-12deg) scale(.9); }
-    100% { opacity: .9; transform: translate(-50%, -50%) rotate(-12deg) scale(1); }
-  }
-  .shake { animation: shake .45s steps(8) 1; }
-  @keyframes shake {
-    0% { transform: translate(0, 0); } 25% { transform: translate(-7px, 4px); } 50% { transform: translate(6px, -5px); } 75% { transform: translate(-4px, -3px); } 100% { transform: translate(0, 0); }
-  }
-  .ticket.out::after {
-    content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
-    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.5) 45%, rgba(48,227,227,.35) 50%, rgba(255,45,149,.35) 55%, transparent 70%);
-    background-size: 250% 100%; animation: shimmer 3s ease-in-out infinite;
-  }
-  @keyframes shimmer { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
-  .newhi { font-family: var(--arcade); font-size: .78rem; letter-spacing: .12em; margin: 0; animation: rainbow 1.2s linear infinite; text-shadow: 0 0 12px currentColor; }
-  @keyframes rainbow { 0% { color: var(--pink); } 33% { color: var(--yellow); } 66% { color: var(--cyan); } 100% { color: var(--pink); } }
-  .copy { font-family: var(--arcade); font-size: .44rem; letter-spacing: .12em; color: var(--muted); margin: 26px 0 0; line-height: 2.2; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .title, .title.off, .t-grid, .t-press, .ticker .track, .logo.glitch .word span, .crt::before, .btn.cyan:not(:disabled),
-    .ticket.out::after, .newhi, .hiscore div:nth-child(2) b, .shake { animation: none; }
-    .title.off { opacity: 0; transition: opacity .3s; }
-    .paper.stamped .stamp-ok { opacity: .9; transform: translate(-50%, -50%) rotate(-12deg) scale(1); }
   }
 </style>
 </head>
@@ -534,30 +542,6 @@
 </div>
 <div class="crt" aria-hidden="true"></div>
 
-<div class="title" id="title-screen" role="button" tabindex="0" aria-label="Insert Coin – Seite starten">
-  <div class="t-grid" aria-hidden="true"></div>
-  <div class="t-coin" aria-hidden="true"></div>
-  <div class="t-inner">
-    <p class="t-sub">PAULEBALOOZA ENTERTAINMENT SYSTEMS<br>PRESENTS</p>
-    <div class="logo" aria-hidden="true">
-      <span class="word a" data-text="PAULE"><span>PAULE</span></span>
-      <span class="word b" data-text="BALOOZA"><span>BALOOZA</span></span>
-    </div>
-    <div class="hiscore" aria-hidden="true">
-      <div><span>RANK</span><span>SCORE</span><span>NAME</span></div>
-      <div><span>1ST</span><b>999999</b><span>PAU</span></div>
-      <div><span>2ND</span><b>420000</b><span>BOYS</span></div>
-      <div><span>3RD</span><b>131212</b><span>PRAG</span></div>
-      <div><span>4TH</span><b>100000</b><span>BYOB</span></div>
-      <div><span>5TH</span><b>000000</b><span>ISCH</span></div>
-    </div>
-    <p class="t-press">INSERT COIN</p>
-    <p class="t-sub">11.–13. DEZEMBER 2026 · PRAG</p>
-  </div>
-  <p class="t-copy">© 1999 · 1 PLAYER · NO CONTINUES</p>
-</div>
-<canvas class="fx" id="fx" aria-hidden="true"></canvas>
-
 <main class="wrap">
   <header class="marquee">
     <p class="insert"><span class="coin">INSERT COIN</span> <small>to continue</small></p>
@@ -566,29 +550,28 @@
       <span class="word b" data-text="BALOOZA" aria-hidden="true"><span>BALOOZA</span></span>
     </h1>
     <p class="level" id="level-line">LEVEL 1: LESEN</p>
-    <p class="tag">NDA lesen, ausfüllen, unterschreiben, abschicken — dann druckt der Automat dein Ticket.</p>
+    <p class="tag" id="tag-line">NDA lesen, ausfüllen, unterschreiben, abschicken — dann druckt der Automat dein Ticket.</p>
   </header>
 
   <div class="hud" role="status" aria-live="polite">
     <span><span class="one">1UP</span> PLAYER READY</span>
-    <span class="credits">CREDITS <b id="credits">0</b>/2</span>
+    <span class="credits">CREDITS <b id="credits">0</b>/<span id="credits-max">2</span></span>
     <span class="hud-group">
       <button class="hud-btn" id="music" type="button" aria-pressed="false">MUSIC: OFF</button>
       <button class="hud-btn" id="sound" type="button" aria-pressed="true">SFX: ON</button>
     </span>
   </div>
 
-  <div class="ticker" aria-hidden="true"><div class="track" id="ticker"></div></div>
-
   <section aria-label="NDA">
-    <p class="lv-free">LEVEL 1 · LESEN</p>
+    <p class="lv-free" id="lv-nda">LEVEL 1 · LESEN</p>
     <form class="paper" id="nda" novalidate>
-      <div class="stamp-ok" aria-hidden="true">ACCEPTED<small>NDA · PLAYER 1</small></div>
       <div class="p-head">
         <h2 class="p-title">PAULEBALOOZA</h2>
         <p class="p-eyebrow">INSERT COIN TO CONTINUE · PLAYER EDITION 1999</p>
         <p class="p-sub">NDA · Geheimhaltungsvereinbarung</p>
+        <div class="so-stamp" aria-hidden="true">SOLD OUT</div>
       </div>
+      <div class="so-note"><p id="so-text"></p><p class="so-next">▼ FÜR EVENT 2 GIBT ES NOCH TICKETS</p></div>
       <div class="p-body">
         <p>Hiermit bestätige ich,
           <input class="inline" id="name" type="text" maxlength="40" autocomplete="name" placeholder="Name in Druckbuchstaben" spellcheck="false" aria-label="Name in Druckbuchstaben">
@@ -638,6 +621,64 @@
     </div>
   </section>
 
+  <section class="quest" id="quest" aria-label="Zweites Event">
+    <p class="lv-free">LEVEL 2 · LAST TICKETS</p>
+    <div class="q-card" id="q-card">
+      <div class="q-head">
+        <p class="q-eyebrow">NEW CHALLENGER · 2. EVENT</p>
+        <h2 class="q-title" id="q-title"></h2>
+        
+        
+      </div>
+      <div class="q-body">
+        
+        <div id="q-play">
+          <div class="actions"><button class="btn cyan" id="q-start" type="button">Start</button></div>
+        </div>
+        <div id="q-win" hidden>
+          <p class="q-no">GESCHAFFT · DU BIST DRIN</p>
+          <p class="q-text">Du bist endlich im richtigen Haus angekommen. Name eintragen, unterschreiben, Ticket ziehen.</p>
+          <form class="paper" id="q-claim" novalidate>
+            <div class="p-head">
+              <h3 class="p-title" id="q2-title"></h3>
+              <p class="p-eyebrow">LEVEL 2 · PLAYER EDITION</p>
+              <p class="p-sub">Einladung</p>
+            </div>
+            <div class="p-body">
+              <p>Hiermit bestätige ich,
+                <input class="inline" id="q-name" type="text" maxlength="40" autocomplete="name" placeholder="Name in Druckbuchstaben" spellcheck="false" aria-label="Name in Druckbuchstaben">
+                dass ich dabei bin.</p>
+              <ol class="rules">
+                <li><span class="rn">DATUM</span><span id="q2-date"></span></li>
+                <li><span class="rn">ADRESSE</span><span id="q2-loc"></span></li>
+                <li><span class="rn">ZEIT</span><span id="q2-time"></span></li>
+              </ol>
+              <div class="p-divider">UNTERSCHREIBEN</div>
+              <div class="p-fields">
+                <div class="sig-wrap">
+                  <label for="sig2">Unterschrift</label>
+                  <div class="sig-box" id="sig2-box">
+                    <canvas id="sig2" aria-label="Unterschriftsfeld – mit Finger oder Maus unterschreiben"></canvas>
+                    <span class="sig-ph">HIER UNTERSCHREIBEN<br>FINGER · STIFT · MAUS</span>
+                    <span class="sig-x" aria-hidden="true">X</span>
+                    <span class="sig-line" aria-hidden="true"></span>
+                  </div>
+                  <div class="sig-tools">
+                    <span>Ungefähr so wie auf deinem Ausweis. Oder besser.</span>
+                    <button class="lnk" id="sig2-clear" type="button">Löschen</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+          <div class="q-go"><div class="actions"><button class="btn cyan" id="q-print" type="submit" form="q-claim" disabled>Press Start — Ticket drucken</button></div></div>
+          <p class="msg" id="q-claim-msg" role="status" aria-live="polite"></p>
+          <button class="lnk" id="q-reset" type="button">Nochmal spielen</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="printer" id="printer" hidden aria-label="Ticketdrucker">
     <p class="lv-free">BONUS STAGE: TICKET</p>
     <div class="machine" id="machine">
@@ -653,24 +694,24 @@
       <div class="m-out" id="m-out">
         <div class="ticket" id="ticket">
           <div class="t-head"><span>ADMIT ONE</span><span id="t-no">PB-1999-0000</span></div>
-          <div class="t-logo">PAULE<span>BALOOZA</span></div>
-          <div class="t-level">LEVEL 1 · EINLASS · 1 PLAYER</div>
+          <div class="t-logo"><b id="t-logo-a">PAULE</b><span id="t-logo-b">BALOOZA</span></div>
+          <div class="t-level" id="t-level">LEVEL 1 · EINLASS · 1 PLAYER</div>
           <dl class="t-fields">
             <div><dt>Spieler</dt><dd class="wide" id="t-name">—</dd></div>
             <div><dt>Datum</dt><dd id="t-date">—</dd></div>
-            <div><dt>Ort</dt><dd id="t-loc">—</dd></div>
-            <div><dt>Info</dt><dd id="t-info">—</dd></div>
+            <div><dt id="t-loc-label">Ort</dt><dd id="t-loc">—</dd></div>
+            <div><dt id="t-info-label">Info</dt><dd id="t-info">—</dd></div>
           </dl>
+          <div class="t-sig" id="t-sig" hidden><span>UNTERSCHRIFT</span><img id="t-sig-img" alt="Unterschrift"></div>
           <div class="t-bar" id="t-bar" aria-hidden="true"></div>
-          <div class="t-foot"><span>NDA SIGNIERT <span id="t-time">—</span></span><span>NICHT ÜBERTRAGBAR</span></div>
-          <div class="t-stamp" aria-hidden="true">SIGNED<small>&amp; SEALED</small></div>
+          <div class="t-foot"><span><span id="t-foot-label">NDA SIGNIERT</span> <span id="t-time">—</span></span><span>NICHT ÜBERTRAGBAR</span></div>
+          <div class="t-stamp" aria-hidden="true"><span id="t-stamp-a">SIGNED</span><small id="t-stamp-b">&amp; SEALED</small></div>
           <div class="t-stub"><span>KONTROLLABSCHNITT</span><span id="t-stub-no">PB-1999-0000</span></div>
         </div>
       </div>
     </div>
     <div class="after" id="after" hidden>
-      <p class="newhi">NEW HIGH SCORE — PLAYER 1</p>
-      <p><b>Screenshot machen = Ticket in der Tasche.</b> Dein unterschriebenes NDA kannst du dir zusätzlich als PDF sichern.</p>
+      <p><b>Screenshot machen = Ticket in der Tasche.</b> <span id="after-text">Dein unterschriebenes NDA kannst du dir zusätzlich als PDF sichern.</span></p>
       <div class="actions">
         <button class="btn" id="btn-pdf" type="button">Signiertes NDA als PDF</button>
         <button class="btn ghost" id="btn-back" type="button">Zurück zum Dokument</button>
@@ -682,9 +723,35 @@
   <footer class="foot">
     <span class="lbl">SOUNDTRACK-VIBE</span>
     <a href="https://www.youtube.com/watch?v=mP2Pmc0pSuE" target="_blank" rel="noopener">Hotline Miami Soundtrack – „Musik" auf YouTube</a>
-    <p class="copy">© 1999–2026 PAULEBALOOZA ENTERTAINMENT SYSTEMS<br>ALLE RECHTE DEN BOYS VORBEHALTEN · NO CONTINUES</p>
   </footer>
 </main>
+
+<div class="gb" id="gb" hidden role="dialog" aria-modal="true" aria-label="Arcade-Spiel">
+  <div class="gb-shell">
+    <div class="gb-top"><span class="gb-brand">PAULE BOY</span><button class="gb-x" id="gb-close" type="button" aria-label="Spiel beenden">X</button></div>
+    <div class="gb-bezel">
+      <div class="gb-screen" id="gb-screen" tabindex="-1">
+        <canvas id="gb-cv" width="160" height="144"></canvas>
+        <div class="gb-banner" id="gb-banner" hidden></div>
+        <div class="gb-dlg" id="gb-dlg" hidden><p id="gb-dlg-t"></p><span class="gb-more" aria-hidden="true">▼</span></div>
+      </div>
+    </div>
+    <div class="gb-pad">
+      <div class="gb-dpad">
+        <button class="u" data-k="up" type="button" tabindex="-1" aria-label="Hoch"></button>
+        <button class="l" data-k="left" type="button" tabindex="-1" aria-label="Links"></button>
+        <span class="m"></span>
+        <button class="r" data-k="right" type="button" tabindex="-1" aria-label="Rechts"></button>
+        <button class="d" data-k="down" type="button" tabindex="-1" aria-label="Runter"></button>
+      </div>
+      <div class="gb-ab">
+        <button data-k="b" type="button" tabindex="-1" aria-label="B: Blocken">B</button>
+        <button data-k="a" type="button" tabindex="-1" aria-label="A: Schlagen und Weiter">A</button>
+      </div>
+    </div>
+    <p class="gb-keys">Tastatur: WASD oder Pfeile laufen · 1 schlagen · 2 blocken · Esc beenden</p>
+  </div>
+</div>
 
 <script>
   // ---------- Event-Daten: hier anpassen ----------
@@ -707,6 +774,19 @@
     'Alle Dienstleistungen, die während des Festivals entgegengenommen werden (z. B. Friseurbesuche, Maniküre oder Massagen), bleiben auf Paulebalooza.',
   ];
   const PENALTY = 'Bei Verletzung einer dieser Regeln muss dem Veranstalter eine Kiste Bier gekauft werden.';
+
+  // ---------- Event 1 ausverkauft? true = NDA zu, Stempel SOLD OUT. false = NDA wieder offen. ----------
+  const SOLD_OUT = true;
+
+  // ---------- Event 2: hier Daten anpassen ----------
+  const EVENT2 = {
+    name: 'PAUL 30',
+    date: '17.12.',
+    location: 'Neustiftgasse 104/9',
+    info: 'ab 17:00',
+  };
+  const LOOK1 = { prefix: 'PB-1999-', logo: ['PAULE', 'BALOOZA'], level: 'LEVEL 1 · EINLASS · 1 PLAYER', foot: 'NDA SIGNIERT', stamp: ['SIGNED', '& SEALED'] };
+  const LOOK2 = { prefix: 'PB-2000-', logo: ['PAUL', '30'], level: 'LEVEL 2 · EINLASS · 1 PLAYER', foot: 'OSTERHASE K.O.', stamp: ['K.O.', 'BUNNY DOWN'], locLabel: 'Adresse', infoLabel: 'Zeit' };
 
   const $ = (id) => document.getElementById(id);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -952,8 +1032,8 @@
   }
 
   // ---------- Unterschrift (Canvas) ----------
-  const sig = (() => {
-    const c = $('sig'), box = $('sig-box'), g = c.getContext('2d');
+  const makeSig = (cid, bid, onChange) => {
+    const c = $(cid), box = $(bid), g = c.getContext('2d');
     let strokes = [], cur = null, drawing = false, last = null;
     const INK = '#1A1030', W = 2.4;
     function rect() { return c.getBoundingClientRect(); }
@@ -1010,11 +1090,12 @@
       });
       return { dataUrl: off.toDataURL('image/jpeg', .85), ratio: h / w };
     }
-    function update() { box.classList.toggle('has', has()); render(); }
+    function update() { box.classList.toggle('has', has()); onChange(); }
     if (window.ResizeObserver) new ResizeObserver(size).observe(box); else window.addEventListener('resize', size);
     size();
     return { has, clear, png };
-  })();
+  };
+  const sig = makeSig('sig', 'sig-box', () => render());
   $('sig-clear').addEventListener('click', () => { sig.clear(); sfx.nope(); });
 
   // ---------- Formular / Fortschritt ----------
@@ -1030,13 +1111,13 @@
   function render() {
     const v = values(), m = missing();
     const c1 = v.name.length >= 2 && v.place.length >= 2 && /\d/.test(v.date), c2 = sig.has();
-    $('credits').textContent = String((c1 ? 1 : 0) + (c2 ? 1 : 0));
+    $('credits').textContent = String(SOLD_OUT ? (state.won ? 1 : 0) : (c1 ? 1 : 0) + (c2 ? 1 : 0));
     btnStart.disabled = m.length > 0;
     const hint = $('hint');
     hint.textContent = m.length ? 'FEHLT NOCH: ' + m.join(' · ').toUpperCase() : 'CREDITS VOLL — PRESS START';
     hint.classList.toggle('ok', m.length === 0);
     $('level-line').textContent = !$('printer').hidden ? 'BONUS STAGE: TICKET'
-      : v.name.length < 2 ? 'LEVEL 1: LESEN' : !c2 ? 'LEVEL 2: UNTERSCHRIFT' : m.length ? 'LEVEL 2: AUSFÜLLEN' : 'LEVEL 3: PRESS START';
+      : SOLD_OUT ? questLine() : v.name.length < 2 ? 'LEVEL 1: LESEN' : !c2 ? 'LEVEL 2: UNTERSCHRIFT' : m.length ? 'LEVEL 2: AUSFÜLLEN' : 'LEVEL 3: PRESS START';
   }
   function setMsg(el, text, err) { el.textContent = text || ''; el.classList.toggle('err', !!err); }
   [nameInput, placeInput, dateInput].forEach((el) => el.addEventListener('input', () => {
@@ -1065,14 +1146,20 @@
     }
     bar.appendChild(frag);
   }
-  function fillTicket(name, when) {
+  function fillTicket(name, when, ev, look, sigUrl) {
+    ev = ev || EVENT; look = look || LOOK1;
+    $('t-sig').hidden = !sigUrl; if (sigUrl) $('t-sig-img').src = sigUrl;
+    $('t-loc-label').textContent = look.locLabel || 'Ort'; $('t-info-label').textContent = look.infoLabel || 'Info';
     const h = hash(name + '|' + when.getTime());
-    const no = 'PB-1999-' + String(h % 10000).padStart(4, '0');
+    const no = look.prefix + String(h % 10000).padStart(4, '0');
+    $('t-logo-a').textContent = look.logo[0]; $('t-logo-b').textContent = look.logo[1];
+    $('t-level').textContent = look.level; $('t-foot-label').textContent = look.foot;
+    $('t-stamp-a').textContent = look.stamp[0]; $('t-stamp-b').textContent = look.stamp[1];
     $('t-no').textContent = no; $('t-stub-no').textContent = no;
     $('t-name').textContent = name;
-    $('t-date').textContent = EVENT.date;
-    $('t-loc').textContent = EVENT.location;
-    $('t-info').textContent = EVENT.info;
+    $('t-date').textContent = ev.date;
+    $('t-loc').textContent = ev.location;
+    $('t-info').textContent = ev.info;
     $('t-time').textContent = when.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })
       + ' ' + when.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
     buildBarcode(h);
@@ -1101,10 +1188,20 @@
       catch (e) { setMsg(msgSubmit, 'Senden fehlgeschlagen. Verbindung prüfen und nochmal Press Start.', true); sfx.nope(); btnStart.disabled = false; return; }
     }
     signed.ticket = fillTicket(v.name, when);
-    $('nda').classList.add('stamped');
-    const wrapEl = document.querySelector('.wrap'); wrapEl.classList.remove('shake'); void wrapEl.offsetWidth; wrapEl.classList.add('shake');
     state.signed = signed;
     setMsg(msgSubmit, 'NDA angenommen. Der Automat druckt.');
+    runPrinter('nda');
+  });
+
+  // Druckt das zuvor mit fillTicket() befüllte Ticket. mode: 'nda' (Event 1) oder 'quest' (Event 2)
+  const runPrinter = ((mode) => {
+    state.mode = mode;
+    $('btn-pdf').hidden = mode !== 'nda';
+    $('after-text').textContent = mode === 'nda'
+      ? 'Dein unterschriebenes NDA kannst du dir zusätzlich als PDF sichern.'
+      : 'Das ist deine Einladung: ' + EVENT2.date + ', ' + EVENT2.info + ', ' + EVENT2.location + '.';
+    $('btn-back').textContent = mode === 'nda' ? 'Zurück zum Dokument' : 'Zurück';
+    setMsg($('msg-after'), '');
     ticket.classList.remove('out', 'torn'); machine.classList.remove('done'); mOut.classList.remove('loose'); after.hidden = true;
     printer.hidden = false;
     $('level-line').textContent = 'BONUS STAGE: TICKET';
@@ -1130,7 +1227,6 @@
       ticket.classList.add('torn');
       after.hidden = false;
       render();
-      const r = ticket.getBoundingClientRect(); fx.confetti(r.left + r.width / 2, r.top + 40);
     }, 380);
   }
 
@@ -1139,9 +1235,9 @@
     printer.hidden = true;
     ticket.classList.remove('out', 'torn'); machine.classList.remove('done', 'printing'); mOut.classList.remove('loose');
     after.hidden = true; setLed('', 'READY'); setMsg(msgSubmit, '');
-    $('nda').classList.remove('stamped');
     render();
-    $('nda').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    $('q-print').disabled = clean($('q-name').value, 40).length < 2;
+    (state.mode === 'quest' ? $('quest') : $('nda')).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   });
 
   // ---------- Signiertes NDA als PDF ----------
@@ -1231,81 +1327,586 @@
 
   render();
 
-  // ---------- Attract Mode / Title Screen ----------
-  (() => {
-    const t = $('title-screen'); if (!t) return;
-    let seen = false;
-    try { seen = sessionStorage.getItem('pb_title') === '1'; } catch (e) {}
-    if (seen) { t.remove(); return; }
-    let done = false;
-    const go = (e) => {
-      if (done) return; done = true;
-      try { sessionStorage.setItem('pb_title', '1'); } catch (x) {}
+  // ---------- Event 2: Start-Button + Arcade-Game ----------
+  function questLine() { return state.won ? 'GESCHAFFT. DU BIST DRIN.' : 'LEVEL 2: PRESS START'; }
+  const quest = (() => {
+    const KEY = 'pb_won2';
+    state.won = false;
+    try { state.won = localStorage.getItem(KEY) === '1'; } catch (e) {}
+    $('q-title').textContent = EVENT2.name;
+    $('credits-max').textContent = SOLD_OUT ? '1' : '2';
+    if (SOLD_OUT) {
+      document.body.classList.add('soldout');
+      $('lv-nda').textContent = 'LEVEL 1 · SOLD OUT';
+      $('so-text').textContent = 'Ausverkauft. Alle Tickets für ' + EVENT.name + ' (' + EVENT.date + ', ' + EVENT.location + ') sind vergeben.';
+      $('tag-line').textContent = 'Level 1 ist ausverkauft. Für das zweite Event gibt es noch Tickets, aber die musst du dir erkämpfen.';
+    }
+    $('q2-title').textContent = EVENT2.name; $('q2-date').textContent = EVENT2.date; $('q2-loc').textContent = EVENT2.location; $('q2-time').textContent = EVENT2.info;
+    const check = () => { $('q-print').disabled = machine.classList.contains('printing') || clean($('q-name').value, 40).length < 2 || !sig2.has(); };
+    const sig2 = makeSig('sig2', 'sig2-box', check);
+    $('q-name').addEventListener('input', check);
+    $('sig2-clear').addEventListener('click', () => { sig2.clear(); sfx.nope(); });
+    function show() { $('q-play').hidden = state.won; $('q-win').hidden = !state.won; render(); }
+    function setWon(v) { state.won = v; try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) {} show(); }
+    $('q-start').addEventListener('click', () => { sfx.coin(); game.open(); });
+    $('q-reset').addEventListener('click', () => { sfx.coin(); game.open(); });
+    $('q-claim').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (machine.classList.contains('printing')) return;
+      const name = clean($('q-name').value, 40);
+      if (name.length < 2) { setMsg($('q-claim-msg'), 'Ohne Name kein Ticket.', true); sfx.nope(); return; }
+      if (!sig2.has()) { setMsg($('q-claim-msg'), 'Unterschrift fehlt.', true); sfx.nope(); return; }
+      setMsg($('q-claim-msg'), '');
       sfx.coin();
-      t.classList.add('coin');
-      if (state.music) musicApply();
-      $('credits').textContent = '1';
-      setTimeout(() => { t.classList.add('off'); setTimeout(() => { t.remove(); render(); }, reduced ? 320 : 600); }, reduced ? 100 : 650);
-    };
-    t.addEventListener('click', go);
-    t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-    t.focus({ preventScroll: true });
+      fillTicket(name, new Date(), EVENT2, LOOK2, sig2.png().dataUrl);
+      $('q-print').disabled = true;
+      runPrinter('quest');
+    });
+    show();
+    return { setWon };
   })();
 
-  // ---------- Ticker ----------
-  (() => {
-    const items = ['11.–13. DEZEMBER 2026', 'PRAG', 'BYOB · BRING YOUR OWN BAGS', 'NDA REQUIRED', 'ISCHEN BLEIBEN DAHEIM', 'NO CONTINUES', 'INSERT COIN', 'PLAYER 1 READY'];
-    const half = () => '<div class="half">' + items.map((i) => '<span></span>').join('') + '</div>';
-    const el = $('ticker'); el.innerHTML = half() + half();
-    [...el.querySelectorAll('span')].forEach((sp, i) => { sp.textContent = items[i % items.length]; });
-  })();
+  // Das Spiel: 160x144 Pixel, vier Grüntöne, Steuerkreuz + A/B. Story-Texte stehen in STORY.
+  const STORY = {
+    intro: ['...', 'Dein Schädel brummt. Dein Mund schmeckt nach Aschenbecher.', 'Du wachst in einem Auto auf. Keine Ahnung, wem es gehört.', 'Du musst in die Neustiftgasse. Raus hier.'],
+    door: 'TÜR KLEMMT! HÄMMERE A!',
+    out: ['Frische Luft. Ganz schlechte Idee.', 'Die Neustiftgasse ist gleich da vorne. Geh nach rechts.'],
+    talk: ['OSTERHASE: Stopp. Gästeliste.', 'DU: Äh ... ich muss da rein.', 'OSTERHASE: Moment ... nein. Du stehst nicht auf der Gästeliste.', 'OSTERHASE: Und so wie du aussiehst, kommst du hier sowieso nicht rein.', 'Es gibt nur einen Weg. A = Schlagen. B halten = Blocken.'],
+    rage: 'DER HASE MACHT ERNST!',
+    win: ['K.O.!', 'OSTERHASE: Okay, okay! Du stehst auf der Liste. Schon immer.', 'Der Weg in die Neustiftgasse ist frei.'],
+    dry: {
+      intro: ['Tür 3 fliegt auf.', 'Nach einem Callcenter und einer Runde Betrunkene Schlange dachtest du, du hast alles gesehen.', 'Aber das hier verstört dich zutiefst.', 'EIN RAUM VOLLER ALKOHOLFREIER BIER!!!!!!!!', 'Zerstör sie. Alle. A = Schlagen.'],
+      clear: ['Kein einziges Alkoholfreies hat überlebt. Die Welt ist wieder in Ordnung.', 'Aber von Paul keine Spur. Du gehst wieder raus.'],
+      sign: ['Draußen fällt dein Blick auf das Schild.', 'NEUSTIFTGASSE 102.', 'Die sechs Schaumigen im Cafe Kreuzberg waren wohl doch zu viel.', 'Du bist so betrunken, dass du ins falsche Wohnhaus gegangen bist.', 'Das richtige Haus ist gleich nebenan. Geh nach rechts.'],
+      home: ['Die richtige Tür. Diesmal wirklich.', 'Drinnen drückt dir jemand sofort ein Bier in die Hand.'],
+      end: ['Aaaaah.', 'PAUL: Na endlich. Wo warst du so lange?', 'Jetzt fehlt nur noch dein Ticket.'],
+    },
+    hall: {
+      intro: ['Du bist drin. Aber welche Wohnung gehört Paul?', 'Drei Türen, keine Klingelschilder. Und die Kraft der Schaumigen lässt nach.', 'Dann eben alle aufbrechen.'],
+      order: ['Zu stabil. Nimm erst die Tür davor.'],
+      snake: ['Tür 2 fliegt auf.', 'Falsche Wohnung. Eine Spielhalle. In der Ecke blinkt ein Automat: BETRUNKENE SCHLANGE.', 'Sammle 15 Schaumige. Steuerkreuz = lenken. Nicht gegen die Wand, nicht in dich selbst.'],
+      crash: ['Rumms. Die Schlange hat sich verschätzt.', 'Der Automat wirft dich raus. Zurück vor Tür 2.'],
+      snakeWin: ['15 Schaumige! Die Schlange liegt selig unterm Automaten.', 'Zurück in den Gang.'],
+      // Tür 3 führt in den Raum voller Alkoholfreier, siehe STORY.dry
+    },
+    office: {
+      intro: ['Falsche Wohnung. Das hier ist ein Callcenter voller Telefon-Abzocker.', 'ABZOCKER: Guten Tag, hier ist der technische Support. Ihr Computer hat ein Virus.', 'Räum den Laden auf. A = Schlagen, B halten = Blocken.'],
+      clear: ['Alle Abzocker liegen flach.', 'Ganz hinten summt ein Kühlschrank ...'],
+      beer: ['Du machst den Kühlschrank auf. Er ist voller Bier.', 'Du nimmst alles mit. Die haben es nicht verdient.', 'Zurück in den Gang.'],
+      lose: ['Die Abzocker drehen dir ein Antivirus-Abo an und setzen dich vor die Tür.', 'Nochmal? Drück A.'],
+    },
+    lose: ['GAME OVER', 'Der Osterhase wirft dich zurück auf die Straße.', 'So wird das nichts. Du brauchst Kraft.', 'Gleich daneben ist das Cafe Kreuzberg. Geh nach links.'],
+    shop: ['CAFE KREUZBERG. Der Wirt schaut dich an.', 'WIRT: Abend. Was darfs sein?', 'DU: Sechs Schaumige.', 'WIRT: Sieht aus, als hättest du es nötig.'],
+    drink: 'TRINK! HÄMMERE A!',
+    power: ['Sechs Schaumige später ...', 'Du spürst DIE KRAFT DER 6 SCHAUMIGEN.', 'Zurück zum Osterhasen. Geh nach rechts.'],
+    talk2: ['OSTERHASE: Du schon wieder? Du stehst immer noch nicht auf der Liste.', 'DU: *rülps*', 'Diesmal läuft das anders.'],
+  };
+  const game = (() => {
+    const root = $('gb'), cv = $('gb-cv'), g = cv.getContext('2d'), dlg = $('gb-dlg'), dlgT = $('gb-dlg-t'), banner = $('gb-banner');
+    const C = ['#0F380F', '#306230', '#8BAC0F', '#9BBC0F'];
+    const W = 160, H = 144, GY = 126, DOOR = 430, P_HP = 5, B_HP = 16;
+    const keys = { left: false, right: false, up: false, down: false, a: false, b: false };
+    const FONT = { N: '101111111101101', E: '111100110100111', U: '101101101101111', S: '111100111001111', T: '111010010010010', I: '111010010010111', F: '111100110100100', G: '111100101101111', A: '010101111101101', K: '101110100110101', L: '100100100100111', C: '111100100100111', R: '110101110101101', 1: '010110010010111', 2: '111001111100111', 3: '111001111001111', 0: '111101101101111', 4: '101101111001001', 5: '111100111001111', 6: '111100111101111', 7: '111001001001001', 8: '111101111101111', 9: '111101111001111', '/': '001001010100100', ',': '000000000010100', B: '110101110101110', Z: '111001010100111', O: '111101101101111', H: '101101111101101', P: '111101111100100' };
+    let hitA = false, raf = null, last = 0, T = 0, scene = 'off', cam = 0, shake = 0, bannerT = 0;
+    let lines = [], lineI = 0, lineN = 0, then = null, mash = 0, koT = 0, koSaid = false;
+    let P = {}, B = {}, eggs = [], fx = [];
+    let power = false, cans = 0, fightT = 0, hard = false;
+    const DOOR2 = 560;
+    let cutT = 0, cutSaid = false;
+    const SHOP = 221, DOORS = [30, 80, 130], ROOM_W = 320, FRIDGE = 298, DESKS = [70, 125, 180, 235];
+    let place = 'street', done = 0, ens = [], atkCd = 0, cleared = false;
+    // Betrunkene Schlange: Feld 20 x 16 Kästchen, Ziel 15 Schaumige, bei Crash zurück vor Tür 2
+    const GW = 20, GH = 16, CELL = 8, TOP = 16, GOAL = 15, DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+    let S = { body: [[6, 8]], dir: [1, 0], beer: [12, 8], n: 0, acc: 0 }, dirQ = [];
 
-  // ---------- Logo-Glitch ----------
-  if (!reduced) (function glitchLoop() {
-    setTimeout(() => {
-      document.querySelectorAll('.logo').forEach((l) => { l.classList.add('glitch'); setTimeout(() => l.classList.remove('glitch'), 360); });
-      glitchLoop();
-    }, 3500 + Math.random() * 5000);
-  })();
+    // Kulisse (fest, damit die Straße bei jedem Start gleich aussieht)
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const blds = [], stars = [];
+    for (let x = 0; x < 760;) {
+      const w = 34 + (rnd() * 30 | 0), h = 50 + (rnd() * 44 | 0), win = [];
+      for (let wy = 8; wy < h - 10; wy += 9) for (let wx = 5; wx < w - 6; wx += 8) win.push([wx, wy, rnd() < .35]);
+      blds.push({ x, w, h, win }); x += w + 2;
+    }
+    for (let i = 0; i < 14; i++) stars.push([rnd() * W | 0, rnd() * 40 | 0]);
 
-  // ---------- FX-Canvas: Cursor-Funken + Konfetti (über allem, stumm) ----------
-  const fx = (() => {
-    const cv = $('fx'); const g = cv.getContext('2d');
-    const COLORS = ['#FF2D95', '#30E3E3', '#FFD23F', '#C13BFF', '#F2EEF5'];
-    let W = 0, H = 0, dpr = 1, parts = [], raf = null, last = 0;
-    function resize() { dpr = Math.min(window.devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    addEventListener('resize', resize); resize();
-    function add(p) { parts.push(p); if (raf == null) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+    const R = (x, y, w, h, c) => { g.fillStyle = C[c]; g.fillRect(Math.round(x), Math.round(y), w, h); };
+    const O = (x, y, w, h, c) => { R(x - 1, y - 1, w + 2, h + 2, 0); R(x, y, w, h, c); };
+    function txt(s, x, y, c) {
+      [...s].forEach((ch, i) => { const m = FONT[ch]; if (!m) return; for (let k = 0; k < 15; k++) if (m[k] === '1') R(x + i * 4 + k % 3, y + (k / 3 | 0), 1, 1, c); });
+    }
+
+    function say(arr, cb) { lines = arr; lineI = 0; lineN = 0; then = cb || null; dlgT.textContent = ''; dlg.hidden = false; }
+    function flash(text, secs) { banner.textContent = text; banner.hidden = false; bannerT = secs || 0; }
+    function dlgStep(dt) {
+      const full = lines[lineI];
+      if (lineN < full.length) {
+        lineN = hitA ? full.length : Math.min(full.length, lineN + dt * 42);
+        dlgT.textContent = full.slice(0, Math.floor(lineN));
+      } else if (hitA) {
+        beep(880, .03, 'square', .03);
+        lineI++; lineN = 0;
+        if (lineI >= lines.length) { lines = []; dlg.hidden = true; const cb = then; then = null; if (cb) cb(); }
+      }
+    }
+
+    function resetFight() {
+      P.hp = P_HP; P.x = cam + 30; P.pun = 0; P.hurt = 0; P.inv = 0; P.blk = false; P.f = 1;
+      B.hp = B_HP; B.x = DOOR - 14; B.st = 'idle'; B.t = 1; B.combo = 0; B.lim = 3; B.hit = false;
+      eggs = []; fightT = 0; hard = false; scene = 'fight';
+    }
+    function start() {
+      P = { x: 48, f: 1, hp: P_HP, vis: false, pun: 0, hit: false, blk: false, hurt: 0, inv: 0, walk: 0 };
+      B = { x: DOOR - 14, hp: B_HP, st: 'idle', t: 1, combo: 0, lim: 3, hit: false };
+      place = 'street'; done = 0; ens = []; power = false; cans = 0; eggs = []; fx = []; cam = 0; mash = 0; koT = 0; koSaid = false; shake = 0; bannerT = 0; banner.hidden = true;
+      scene = 'car';
+      say(STORY.intro, () => { scene = 'door'; flash(STORY.door); });
+    }
+    function hurtPlayer() {
+      if (P.inv > 0 || power) return;
+      P.hp--; P.hurt = .25; P.inv = .9; P.pun = 0; shake = .15; sfx.nope();
+      if (P.hp <= 0 && place === 'office') { scene = 'over'; say(STORY.office.lose, enterOffice); }
+      else if (P.hp <= 0) { scene = 'over'; eggs = []; say(STORY.lose, () => { scene = 'errand'; P.hp = P_HP; P.x = DOOR - 100; P.f = -1; P.inv = 0; P.hurt = 0; P.pun = 0; P.blk = false; B.st = 'idle'; B.x = DOOR - 14; }); }
+    }
+    function hitBunny() {
+      B.hp -= power ? 4 : .5; if (!power) B.hp = Math.max(8, B.hp); B.combo++; shake = power ? .25 : .12; fx.push({ x: B.x - 6, y: GY - 15, t: 0 }); beep(110, .09, 'sawtooth', .06);
+      if (B.hp <= 0) { B.st = 'ko'; scene = 'ko'; koT = 0; eggs = []; return; }
+      if (power) beep(60, .15, 'sawtooth', .06);
+      if (B.st !== 'wind' && B.st !== 'kick') { B.st = 'hurt'; B.t = .18; }
+    }
+    function finish() {
+      close(); quest.setWon(true); sfx.done();
+      $('quest').scrollIntoView({ block: 'start' });
+      try { $('q-name').focus({ preventScroll: true }); } catch (e) {}
+    }
+
+    function fight(dt) {
+      fightT += dt;
+      if (!power && !hard && (fightT > 9 || B.hp <= B_HP - 2)) { hard = true; flash(STORY.rage, 1.6); }
+      const rage = hard;
+      if (P.inv > 0) P.inv -= dt;
+      if (P.hurt > 0) { P.hurt -= dt; P.x -= 60 * dt; P.blk = false; }
+      else {
+        if (P.pun > 0) P.pun -= dt;
+        P.blk = keys.b && P.pun <= 0;
+        if (hitA && !P.blk && P.pun <= 0) { P.pun = .26; P.hit = false; beep(220, .05, 'square', .04); }
+        if (!P.blk && P.pun <= 0) { const dx = (keys.right ? 1 : 0) - (keys.left ? 1 : 0); P.x += dx * (power ? 80 : 48) * dt; if (dx) P.walk += dt; }
+      }
+      P.x = Math.max(cam + 8, Math.min(B.x - 11, P.x));
+      if (P.pun > 0 && P.pun < .2 && !P.hit && B.x - P.x < 22) { P.hit = true; hitBunny(); if (scene !== 'fight') return; }
+
+      B.t -= dt;
+      const dist = B.x - P.x;
+      if (B.st === 'idle') {
+        if (dist > 30) B.x -= (rage ? 44 : 30) * dt;
+        if (B.t <= 0) {
+          if (dist < 36) { B.st = 'wind'; B.t = rage ? .32 : .5; }
+          else if (Math.random() < .55) { B.st = 'windE'; B.t = rage ? .3 : .45; }
+          else B.t = .5;
+        }
+      } else if (B.st === 'wind') {
+        if (B.t <= 0) { B.st = 'kick'; B.t = .22; B.hit = false; beep(140, .08, 'sawtooth', .04); }
+      } else if (B.st === 'kick') {
+        B.x -= 60 * dt;
+        if (!B.hit && B.x - P.x < 21) {
+          B.hit = true;
+          if (P.blk && !hard) { beep(760, .05, 'square', .04); B.st = 'stun'; B.t = 1; P.x -= 3; fx.push({ x: P.x + 7, y: GY - 11, t: 0 }); }
+          else hurtPlayer();
+        }
+        if (B.st === 'kick' && B.t <= 0) { B.st = 'rec'; B.t = .55; }
+      } else if (B.st === 'windE') {
+        if (B.t <= 0) { eggs.push({ x: B.x - 8, y: GY - 11, vx: rage ? -115 : -80 }); beep(520, .05, 'triangle', .04); B.st = 'rec'; B.t = .4; }
+      } else if (B.st === 'hurt') {
+        B.x += 50 * dt;
+        if (B.t <= 0) {
+          if (B.combo >= B.lim) { B.combo = 0; B.lim = 2 + (Math.random() * 2 | 0); B.st = 'wind'; B.t = .3; }
+          else { B.st = 'idle'; B.t = .3; }
+        }
+      } else if (B.t <= 0) { B.st = 'idle'; B.t = rage ? .3 : .6; B.combo = 0; }
+      B.x = Math.min(DOOR - 6, Math.max(P.x + 11, B.x));
+
+      for (let i = eggs.length - 1; i >= 0; i--) {
+        const e = eggs[i]; e.x += e.vx * dt;
+        if (Math.abs(e.x - P.x) < 6) {
+          eggs.splice(i, 1);
+          if (P.blk && !hard) { beep(760, .05, 'square', .04); fx.push({ x: P.x + 7, y: GY - 11, t: 0 }); } else hurtPlayer();
+        } else if (e.x < cam - 8) eggs.splice(i, 1);
+      }
+    }
+
+    // ----- Im Haus: Gang mit drei Türen, dahinter die Wohnungen -----
+    function enterHall(first) {
+      place = 'hall'; scene = 'hall'; cam = 0; power = false; eggs = []; ens = []; mash = 0; banner.hidden = true;
+      P.x = first ? 12 : DOORS[Math.max(0, done - 1)]; P.f = 1; P.hp = P_HP; P.inv = 0; P.hurt = 0; P.pun = 0; P.blk = false;
+      if (first) say(STORY.hall.intro);
+    }
+    function enterOffice() {
+      place = 'office'; scene = 'office'; cam = 0; cleared = false; atkCd = 1; banner.hidden = true;
+      P.x = 14; P.f = 1; P.hp = P_HP; P.inv = 0; P.hurt = 0; P.pun = 0; P.blk = false;
+      ens = [70, 125, 180, 235, 268].map((x) => ({ x, hp: 2, st: 'idle', t: 0, f: -1, awake: false }));
+      say(STORY.office.intro);
+    }
+    function enterDry() {
+      place = 'dry'; scene = 'office'; cam = 0; cleared = false; atkCd = 1; banner.hidden = true;
+      P.x = 14; P.f = 1; P.hp = P_HP; P.inv = 0; P.hurt = 0; P.pun = 0; P.blk = false;
+      ens = Array.from({ length: 12 }, (_, i) => ({ x: 50 + i * 21, hp: 2, st: 'idle', t: 0, f: -1, awake: false, crate: true }));
+      say(STORY.dry.intro);
+    }
+    function wrongHouse() {
+      place = 'street'; scene = 'sign'; cam = 282; ens = []; banner.hidden = true;
+      P.x = 392; P.f = -1; P.pun = 0; P.blk = false; P.inv = 0; P.hurt = 0;
+      say(STORY.dry.sign, () => { scene = 'home'; });
+    }
+    function openDoor(i) {
+      if (i === 0) enterOffice();
+      else if (i === 1) enterSnake();
+      else enterDry();
+    }
+    function snakeReset(n) {
+      S = { body: [[6, 8], [5, 8], [4, 8]], dir: [1, 0], beer: [0, 0], n, acc: -.6 }; dirQ = [];
+      placeBeer();
+    }
+    function placeBeer() {
+      let x, y;
+      do { x = Math.random() * GW | 0; y = Math.random() * GH | 0; } while (S.body.some((c) => c[0] === x && c[1] === y) || (y === 8 && x > 6 && x < 11));
+      S.beer = [x, y];
+    }
+    function enterSnake() {
+      place = 'snake'; scene = 'snake'; cam = 0; banner.hidden = true; P.pun = 0;
+      snakeReset(0);
+      say(STORY.hall.snake);
+    }
+    function snake(dt) {
+      S.acc += dt;
+      const iv = Math.max(.1, .17 - S.n * .0028);
+      while (S.acc >= iv && scene === 'snake' && !lines.length) {
+        S.acc -= iv;
+        while (dirQ.length) { const d = DIRS[dirQ.shift()]; if (d[0] !== -S.dir[0] || d[1] !== -S.dir[1]) { S.dir = d; break; } }
+        const h = [S.body[0][0] + S.dir[0], S.body[0][1] + S.dir[1]];
+        const hitSelf = S.body.some((c, i) => i < S.body.length - 1 && c[0] === h[0] && c[1] === h[1]);
+        if (h[0] < 0 || h[0] >= GW || h[1] < 0 || h[1] >= GH || hitSelf) {
+          // Verloren: raus aus der Spielhalle, Tür 2 ist wieder zu, alles von vorn
+          sfx.nope(); shake = .2;
+          say(STORY.hall.crash, () => { enterHall(false); P.x = DOORS[1]; });
+          return;
+        }
+        S.body.unshift(h);
+        if (h[0] === S.beer[0] && h[1] === S.beer[1]) {
+          S.n++; beep(500 + S.n * 20, .06, 'square', .05);
+          if (S.n >= GOAL) { sfx.done(); say(STORY.hall.snakeWin, () => { done = 2; enterHall(false); }); return; }
+          placeBeer();
+        } else S.body.pop();
+      }
+    }
+    function drawSnake() {
+      R(-4, -4, W + 8, TOP + 4, 0); R(-4, TOP - 1, W + 8, 1, 3);
+      O(5, 4, 4, 7, 2); R(5, 4, 4, 2, 3);
+      txt(S.n + '/' + GOAL, 13, 5, 3);
+      for (let i = 0; i < GOAL; i++) R(42 + i * 4 + (i / 5 | 0) * 2, 5, 3, 5, i < S.n ? 3 : 1);
+      const amp = S.n >= 8 ? 1 : 0;
+      S.body.forEach((c, i) => {
+        const w = i ? Math.round(Math.sin(T * 7 + i * .9)) * amp : 0, x = c[0] * CELL, y = TOP + c[1] * CELL;
+        if (i) R(x + 1 + w, y + 1, 6, 6, i % 2 ? 3 : 2);
+        else if (S.dir[0]) { const ex = x + (S.dir[0] > 0 ? 5 : 2); R(x, y, 8, 8, 3); R(ex, y + 2, 1, 1, 0); R(ex, y + 5, 1, 1, 0); }
+        else { const ey = y + (S.dir[1] > 0 ? 5 : 2); R(x, y, 8, 8, 3); R(x + 2, ey, 1, 1, 0); R(x + 5, ey, 1, 1, 0); }
+      });
+      const bx = S.beer[0] * CELL, by = TOP + S.beer[1] * CELL;
+      O(bx + 2, by + 1, 4, 6, 2); R(bx + 2, by + 1, 4, 2, 3);
+    }
+    function hall(dt) {
+      const dx = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+      if (dx) { P.f = dx; P.walk += dt; P.x = Math.max(8, Math.min(W - 8, P.x + dx * 50 * dt)); }
+      if (P.pun > 0) P.pun -= dt;
+      const near = DOORS.findIndex((x) => Math.abs(P.x - x) < 9);
+      const shut = near >= 0 && near >= done;
+      if (shut) banner.textContent = 'TÜR ' + (near + 1) + ': HÄMMERE A';
+      banner.hidden = !shut;
+      if (hitA && shut) {
+        P.pun = .2;
+        if (near > done) { banner.hidden = true; say(STORY.hall.order); }
+        else {
+          mash++; shake = .08; beep(180 + mash * 40, .05, 'square', .04);
+          if (mash >= 5) { mash = 0; banner.hidden = true; sfx.coin(); openDoor(near); }
+        }
+      }
+    }
+    function room(dt) {
+      const px0 = P.x;
+      if (P.inv > 0) P.inv -= dt;
+      if (P.hurt > 0) { P.hurt -= dt; P.x -= P.f * 50 * dt; P.blk = false; }
+      else {
+        if (P.pun > 0) P.pun -= dt;
+        P.blk = keys.b && P.pun <= 0;
+        if (hitA && !P.blk && P.pun <= 0) { P.pun = .26; P.hit = false; beep(220, .05, 'square', .04); }
+        if (!P.blk && P.pun <= 0) { const dx = (keys.right ? 1 : 0) - (keys.left ? 1 : 0); if (dx) { P.f = dx; P.walk += dt; P.x += dx * 52 * dt; } }
+      }
+      ens.forEach((n) => { if (n.st === 'ko') return; if (px0 <= n.x - 9 && P.x > n.x - 9) P.x = n.x - 9; else if (px0 >= n.x + 9 && P.x < n.x + 9) P.x = n.x + 9; });
+      P.x = Math.max(8, Math.min(ROOM_W - 8, P.x));
+      cam = Math.max(0, Math.min(ROOM_W - W, P.x - 80));
+      if (P.pun > 0 && P.pun < .2 && !P.hit) {
+        P.hit = true;
+        const e = ens.find((n) => n.st !== 'ko' && (n.x - P.x) * P.f > -2 && (n.x - P.x) * P.f < 19);
+        if (e) {
+          e.hp--; e.awake = true; shake = .1; fx.push({ x: e.x, y: GY - 13, t: 0 }); beep(110, .09, 'sawtooth', .06);
+          if (e.hp <= 0) e.st = 'ko'; else { e.st = 'hurt'; e.t = .2; }
+        }
+      }
+      atkCd -= dt;
+      ens.forEach((e) => {
+        if (e.st === 'ko') return;
+        e.t -= dt;
+        if (e.crate) { if (e.st === 'hurt' && e.t <= 0) e.st = 'idle'; return; }
+        const d = P.x - e.x, ad = Math.abs(d);
+        if (e.st === 'hurt') { e.x = Math.max(8, Math.min(ROOM_W - 8, e.x - (d < 0 ? -1 : 1) * 40 * dt)); if (e.t <= 0) e.st = 'idle'; return; }
+        if (!e.awake) { if (ad < 50) e.awake = true; return; }
+        e.f = d > 0 ? 1 : -1;
+        if (e.st === 'idle') {
+          if (ad > 13) e.x += e.f * 16 * dt;
+          else if (atkCd <= 0) { e.st = 'wind'; e.t = .7; atkCd = 1.4; }
+        } else if (e.st === 'wind' && e.t <= 0) {
+          e.st = 'idle';
+          if (ad < 17) { if (P.blk) { beep(760, .05, 'square', .04); fx.push({ x: P.x + e.f * -6, y: GY - 11, t: 0 }); } else hurtPlayer(); }
+        }
+      });
+      if (scene !== 'office') return;
+      if (!cleared && ens.every((e) => e.st === 'ko')) { cleared = true; if (place === 'dry') say(STORY.dry.clear, wrongHouse); else say(STORY.office.clear); return; }
+      const atFridge = place === 'office' && cleared && Math.abs(P.x - FRIDGE) < 12;
+      if (atFridge) banner.textContent = 'A = KÜHLSCHRANK';
+      banner.hidden = !atFridge;
+      if (atFridge && hitA) { banner.hidden = true; sfx.done(); say(STORY.office.beer, () => { done = 1; enterHall(false); }); }
+    }
+
+    function update(dt) {
+      if (shake > 0) shake -= dt;
+      if (bannerT > 0) { bannerT -= dt; if (bannerT <= 0) banner.hidden = true; }
+      for (let i = fx.length - 1; i >= 0; i--) { fx[i].t += dt; if (fx[i].t > .2) fx.splice(i, 1); }
+      if (lines.length) { dlgStep(dt); return; }
+      if (scene === 'door') {
+        if (hitA) {
+          mash++; shake = .08; beep(180 + mash * 30, .05, 'square', .04);
+          if (mash >= 8) { banner.hidden = true; P.vis = true; P.x = 76; scene = 'walk'; sfx.coin(); say(STORY.out); }
+        }
+      } else if (scene === 'walk') {
+        const dx = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+        if (dx) { P.f = dx; P.walk += dt; P.x = Math.max(70, P.x + dx * 40 * dt); }
+        cam = Math.max(0, Math.min(DOOR - 120, P.x - 60));
+        if (P.x >= DOOR - 60) { P.f = 1; cam = DOOR - 120; scene = 'talk'; say(STORY.talk, resetFight); }
+      } else if (scene === 'errand' || scene === 'back') {
+        const dx = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+        if (dx) { P.f = dx; P.walk += dt; P.x = Math.max(70, Math.min(DOOR - 30, P.x + dx * (power ? 70 : 40) * dt)); }
+        cam = Math.max(0, Math.min(DOOR - 120, P.x - (scene === 'errand' ? 90 : 60)));
+        if (scene === 'errand' && Math.abs(P.x - SHOP) < 6) { scene = 'shop'; say(STORY.shop, () => { scene = 'drink'; flash(STORY.drink); }); }
+        else if (scene === 'back' && P.x >= DOOR - 60) { P.f = 1; cam = DOOR - 120; scene = 'talk'; say(STORY.talk2, resetFight); }
+      } else if (scene === 'drink') {
+        if (hitA) {
+          cans++; shake = .06; beep(300 + cans * 90, .08, 'square', .05);
+          if (cans >= 6) { banner.hidden = true; power = true; P.f = 1; sfx.done(); scene = 'back'; say(STORY.power); }
+        }
+      } else if (scene === 'hall') hall(dt);
+      else if (scene === 'office') room(dt);
+      else if (scene === 'snake') snake(dt);
+      else if (scene === 'home') {
+        const dx = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+        if (dx) { P.f = dx; P.walk += dt; P.x = Math.max(300, Math.min(DOOR2 + 12, P.x + dx * 50 * dt)); }
+        cam += (Math.max(0, Math.min(DOOR2 - 110, P.x - 60)) - cam) * Math.min(1, dt * 5);
+        if (P.x >= DOOR2 + 10) { scene = 'enter'; say(STORY.dry.home, () => { place = 'cut'; scene = 'cut'; cutT = 0; cutSaid = false; }); }
+      } else if (scene === 'cut') {
+        const before = Math.floor(cutT / .45);
+        cutT += dt;
+        if (cutT > 1.4 && cutT < 4 && Math.floor(cutT / .45) !== before) beep(95, .12, 'sine', .08);
+        if (cutT > 5.3 && !cutSaid) { cutSaid = true; say(STORY.dry.end, finish); }
+      }
+      else if (scene === 'fight') fight(dt);
+      else if (scene === 'ko') { koT += dt; if (koT > 1.3 && !koSaid) { koSaid = true; say(STORY.win, () => enterHall(true)); } }
+    }
+
+    function drawPlayer() {
+      if (!P.vis || (P.inv > 0 && Math.floor(T * 16) % 2)) return;
+      const f = P.f, y = GY - (P.hurt > 0 ? 1 : 0);
+      const x = P.x - cam + (scene === 'walk' ? Math.round(Math.sin(T * 3) * 1.5) : 0);
+      const st = Math.floor(P.walk * 8) % 2;
+      R(x - 3 + st, y - 4, 2, 4, 0); R(x + 1 - st, y - 4, 2, 4, 0);
+      O(x - 3, y - 11, 6, 7, 2);
+      O(x - 3, y - 18, 6, 6, 3); R(x - 3, y - 18, 6, 2, 1);
+      R(x + (f > 0 ? 1 : -2), y - 15, 1, 1, 0); R(x + (f > 0 ? 0 : -2), y - 14, 2, 1, 1);
+      if (P.pun > 0) { const ext = P.pun < .2 ? 8 : 4; O(f > 0 ? x + 3 : x - 3 - ext, y - 10, ext, 2, 3); }
+      else if (P.blk) O(x + (f > 0 ? 3 : -5), y - 14, 2, 8, 3);
+      if (power) for (let k = 0; k < 3; k++) { const a = T * 9 + k * 2.1; R(x + Math.cos(a) * 8, y - 10 + Math.sin(a) * 9, 1, 1, 3); }
+    }
+    function drawAgent(e) {
+      const x = e.x - cam, y = GY;
+      if (e.st === 'ko') { O(x - 9, y - 5, 12, 5, 3); O(x + 4, y - 6, 6, 6, 3); R(x + 6, y - 4, 1, 1, 0); R(x + 8, y - 4, 1, 1, 0); return; }
+      const off = e.st === 'hurt' ? -e.f * 2 : 0, xx = x + off;
+      R(xx - 3, y - 4, 2, 4, 0); R(xx + 1, y - 4, 2, 4, 0);
+      O(xx - 3, y - 11, 6, 7, 3); R(xx - 1, y - 11, 2, 5, 1);
+      O(xx - 3, y - 18, 6, 6, 3); R(xx - 3, y - 18, 6, 2, 0);
+      R(e.f > 0 ? xx - 4 : xx + 3, y - 17, 1, 4, 0); R(e.f > 0 ? xx + 2 : xx - 4, y - 13, 2, 1, 0);
+      R(xx + (e.f > 0 ? 1 : -2), y - 15, 1, 1, 0);
+      if (e.st === 'wind') { O(x - 1, y - 30, 2, 5, 3); O(x - 1, y - 23, 2, 2, 3); O(e.f > 0 ? xx + 4 : xx - 8, y - 10, 4, 2, 3); }
+    }
+    function drawDry() {
+      for (let k = 0; k < 2; k++) { O(58 + k * 150 - cam, 58, 45, 9, 3); txt('ALKOHOLFREI', 59 + k * 150 - cam, 60, 0); }
+      ens.forEach((e) => {
+        const x = e.x - cam, j = e.st === 'hurt' ? Math.round(Math.sin(T * 60)) : 0;
+        if (e.st === 'ko') { R(x - 7, GY - 2, 14, 2, 0); R(x - 5, GY - 4, 2, 2, 3); R(x + 2, GY - 3, 3, 1, 3); R(x - 1, GY - 5, 1, 1, 3); return; }
+        for (let b = 0; b < 3; b++) O(x - 5 + b * 4 + j, GY - 18, 2, 6, 3);
+        O(x - 7 + j, GY - 12, 14, 12, 2); R(x - 6 + j, GY - 9, 12, 7, 3); txt('0,0', x - 5 + j, GY - 8, 0);
+        if (e.hp < 2) { R(x - 2 + j, GY - 12, 1, 4, 0); R(x - 1 + j, GY - 8, 1, 4, 0); R(x + j, GY - 4, 1, 4, 0); }
+      });
+      O(W - 22, 4, 4, 7, 2); R(W - 22, 4, 4, 2, 3); txt(String(ens.filter((e) => e.st !== 'ko').length), W - 15, 5, 3);
+    }
+    // Cut-Szene: Ich-Perspektive, ein Krügerl wird gehoben, geleert und wieder abgesetzt
+    function drawCut() {
+      for (let i = 0; i < 6; i++) R(14 + i * 26, 18 + Math.round(Math.sin(T * 2 + i) * 3), 4, 4, Math.floor(T * 3 + i) % 2 ? 3 : 2);
+      for (let i = 0; i < 3; i++) { const x = 20 + i * 54 + Math.round(Math.sin(T * 4 + i * 2)); O(x, 72, 16, 30, 0); O(x + 4, 60, 8, 10, 0); }
+      R(-4, 100, W + 8, 50, 0); R(-4, 100, W + 8, 2, 2);
+      const up = Math.min(1, cutT / 1.2), drink = Math.max(0, Math.min(1, (cutT - 1.4) / 2.6)), down = Math.max(0, Math.min(1, (cutT - 4.3) / .8));
+      const y = 150 - up * 92 + down * 34, lvl = Math.round(46 * (1 - drink));
+      g.save(); g.translate(78, Math.round(y)); g.rotate(-Math.min(1, drink * 3) * .55 * (1 - down));
+      O(20, 12, 8, 4, 3); O(26, 12, 4, 30, 3); O(20, 38, 8, 4, 3);
+      O(-20, 0, 40, 56, 3); R(-17, 3, 34, 50, 1);
+      R(-17, 53 - lvl, 34, lvl, 2);
+      if (lvl > 3) R(-17, 48 - lvl, 34, 6, 3);
+      O(-32, 14, 9, 40, 3);
+      for (let i = 0; i < 4; i++) O(-25, 16 + i * 9, 15, 6, 3);
+      g.restore();
+    }
+    function drawIndoor() {
+      if (place === 'snake') { drawSnake(); return; }
+      if (place === 'cut') { drawCut(); return; }
+      R(-4, 116, W + 8, 2, 0); R(-4, 118, W + 8, 30, 2);
+      if (place === 'hall') {
+        DOORS.forEach((x, i) => {
+          const open = i < done, j = i === done && shake > 0 ? Math.round(Math.sin(T * 60)) : 0;
+          O(x - 9 + j, 84, 18, 34, open ? 0 : 2);
+          if (!open) { R(x - 6 + j, 88, 12, 1, 1); R(x - 6 + j, 102, 12, 1, 1); R(x + 5 + j, 104, 2, 2, 0); }
+          O(x - 3, 73, 7, 7, 3); txt(String(i + 1), x - 1, 74, 0);
+        });
+      } else {
+        O(2 - cam, 84, 10, 34, 0);
+        if (place === 'dry') {
+          drawDry(); drawPlayer();
+          fx.forEach((f) => { O(f.x - cam - 1, f.y - 5, 2, 10, 3); O(f.x - cam - 5, f.y - 1, 10, 2, 3); R(f.x - cam - 1, f.y - 4, 2, 8, 3); });
+          return;
+        }
+        O(118 - cam, 66, 43, 9, 3); txt('CALLCENTER', 120 - cam, 68, 0);
+        DESKS.forEach((d) => {
+          const x = d - cam + 12;
+          O(x - 4, GY - 21, 9, 7, 0); R(x - 3, GY - 20, 7, 5, 3); R(x, GY - 13, 1, 2, 0);
+          O(x - 11, GY - 11, 22, 3, 2); R(x - 10, GY - 7, 2, 7, 0); R(x + 8, GY - 7, 2, 7, 0);
+        });
+        const fxr = FRIDGE - cam;
+        O(fxr - 7, GY - 32, 14, 32, 3); R(fxr - 7, GY - 20, 14, 1, 0); R(fxr - 5, GY - 28, 1, 5, 0); R(fxr - 5, GY - 16, 1, 6, 0);
+        ens.forEach(drawAgent);
+        for (let i = 0; i < P_HP; i++) O(5 + i * 8, 5, 5, 5, i < P.hp ? 3 : 1);
+        ens.filter((e) => e.st !== 'ko').forEach((e, i) => O(W - 10 - i * 7, 5, 4, 5, 3));
+      }
+      drawPlayer();
+      fx.forEach((f) => { O(f.x - cam - 1, f.y - 5, 2, 10, 3); O(f.x - cam - 5, f.y - 1, 10, 2, 3); R(f.x - cam - 1, f.y - 4, 2, 8, 3); });
+    }
+    function drawBunny() {
+      const x = B.x - cam;
+      if (B.st === 'ko') {
+        O(x - 8, GY - 6, 16, 6, 1); R(x - 4, GY - 5, 6, 2, 3); O(x - 17, GY - 7, 8, 7, 3); O(x - 25, GY - 5, 8, 2, 3); O(x - 25, GY - 2, 8, 2, 3);
+        R(x - 15, GY - 5, 1, 1, 0); R(x - 13, GY - 3, 1, 1, 0); R(x - 13, GY - 5, 1, 1, 0); R(x - 15, GY - 3, 1, 1, 0);
+        for (let k = 0; k < 3; k++) { const a = T * 6 + k * 2.1; R(x - 14 + Math.cos(a) * 8, GY - 14 + Math.sin(a) * 2, 2, 2, 3); }
+        return;
+      }
+      const hop = (B.st === 'idle' && scene === 'fight') ? Math.abs(Math.sin(T * 10)) * 2 : 0;
+      const y = GY - hop, off = B.st === 'hurt' ? 2 : 0, wig = B.st === 'wind' || B.st === 'windE' ? Math.round(Math.sin(T * 40)) : 0;
+      O(x - 6, y - 2, 5, 2, 3); O(x + 1, y - 2, 5, 2, 3);
+      if (B.st === 'kick') O(x - 15, y - 7, 10, 3, 3);
+      O(x + 5, y - 7, 2, 2, 3);
+      O(x - 5 + off, y - 14, 10, 12, 1); R(x - 2 + off, y - 13, 3, 8, 3); R(x - 2 + off, y - 13, 3, 1, 0);
+      O(x - 4 + off + wig, y - 32, 2, 9, 3); O(x + off - wig, y - 32, 2, 9, 3);
+      O(x - 5 + off, y - 23, 9, 8, 3); R(x - 5 + off, y - 21, 7, 2, 0); R(x - 6 + off, y - 18, 1, 1, 0);
+      if (scene !== 'fight') O(x - 9, y - 12, 4, 5, 3);
+      if (B.st === 'wind') { O(x - 1, y - 43, 2, 5, 3); O(x - 1, y - 36, 2, 2, 3); }
+      if (B.st === 'stun') for (let k = 0; k < 3; k++) { const a = T * 8 + k * 2.1; R(x - 1 + Math.cos(a) * 7, y - 36 + Math.sin(a) * 2, 2, 2, 3); }
+    }
+    function draw() {
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      if (shake > 0 && !reduced) g.translate((Math.random() * 5 | 0) - 2, (Math.random() * 5 | 0) - 2);
+      R(-4, -4, W + 8, H + 8, 1);
+      if (place !== 'street') { drawIndoor(); return; }
+      stars.forEach(([sx, sy]) => R(sx, sy, 1, 1, 3));
+      R(123, 10, 8, 12, 3); R(121, 12, 12, 8, 3);
+      blds.forEach((b) => {
+        const x = b.x - cam; if (x > W || x + b.w < 0) return;
+        R(x, 118 - b.h, b.w, b.h, 0);
+        b.win.forEach(([wx, wy, on]) => R(x + wx, 118 - b.h + wy, 3, 4, on ? 3 : 1));
+      });
+      const sx = 200 - cam;
+      O(sx, 90, 40, 28, 2); R(sx + 16, 100, 9, 18, 0); R(sx + 3, 98, 10, 8, 3); R(sx + 28, 98, 9, 8, 3);
+      O(sx - 9, 78, 58, 9, 3); txt('CAFE KREUZBERG', sx - 8, 80, 0);
+      O(sx + 50, 93, 22, 3, 3); R(sx + 60, 96, 2, 12, 3); O(sx + 55, 108, 12, 2, 3); R(sx + 60, 110, 2, 8, 0); O(sx + 47, 110, 4, 8, 2); O(sx + 71, 110, 4, 8, 2);
+      if (scene === 'sign' && Math.floor(T * 4) % 2) O(288 - cam, 80, 73, 13, 3);
+      O(290 - cam, 82, 69, 9, 3); txt('NEUSTIFTGASSE 102', 291 - cam, 84, 0);
+      const dx = DOOR - cam;
+      O(dx, 84, 24, 34, 1); R(dx + 3, 88, 18, 30, B.st === 'ko' ? 3 : 0); O(dx - 3, 78, 30, 4, 3);
+      const d2 = DOOR2 - cam;
+      O(d2, 84, 24, 34, 1); R(d2 + 3, 88, 18, 30, 3); O(d2 - 3, 78, 30, 4, 3); O(d2 + 1, 66, 21, 9, 3); txt('PAULE', d2 + 2, 68, 0);
+      R(-4, 118, W + 8, 14, 2); R(-4, 118, W + 8, 1, 3); R(-4, 132, W + 8, 16, 1);
+      for (let x = -(Math.round(cam) % 24); x < W; x += 24) R(x, 137, 10, 1, 2);
+      const cx = 22 - cam + (scene === 'door' && shake > 0 ? Math.round(Math.sin(T * 60)) : 0);
+      O(cx + 9, GY - 19, 26, 8, 2); R(cx + 11, GY - 17, 10, 5, 1); R(cx + 23, GY - 17, 10, 5, 1);
+      if (!P.vis) R(cx + 25, GY - 16, 4, 4, 3);
+      O(cx, GY - 12, 46, 9, 2); R(cx + 43, GY - 10, 3, 2, 3);
+      O(cx + 6, GY - 5, 7, 6, 1); R(cx + 8, GY - 3, 3, 2, 3); O(cx + 33, GY - 5, 7, 6, 1); R(cx + 35, GY - 3, 3, 2, 3);
+      drawBunny();
+      eggs.forEach((e) => O(e.x - cam - 2, e.y - 2, 4, 5, 3));
+      drawPlayer();
+      fx.forEach((f) => { O(f.x - cam - 1, f.y - 5, 2, 10, 3); O(f.x - cam - 5, f.y - 1, 10, 2, 3); R(f.x - cam - 1, f.y - 4, 2, 8, 3); });
+      if (scene === 'fight' || scene === 'ko' || scene === 'over') {
+        for (let i = 0; i < P_HP; i++) O(5 + i * 8, 5, 5, 5, i < P.hp ? 3 : 1);
+        O(W - 55, 5, 50, 5, 1); R(W - 55, 5, Math.max(0, Math.round(50 * B.hp / B_HP)), 5, 3);
+        O(W - 64, 2, 1, 4, 3); O(W - 61, 2, 1, 4, 3); O(W - 65, 6, 6, 4, 3);
+      }
+      if (scene === 'drink') for (let i = 0; i < 6; i++) O(57 + i * 8, 50, 5, 8, i < cans ? 1 : 3);
+      if (scene === 'car' && lines.length) { const lid = [72, 46, 16, 0][Math.min(lineI, 3)]; R(-4, -4, W + 8, lid + 4, 0); R(-4, H - lid, W + 8, lid + 4, 0); }
+    }
+
     function frame(now) {
-      const dt = Math.min(.05, (now - last) / 1000); last = now;
-      g.clearRect(0, 0, W, H);
-      for (let i = parts.length - 1; i >= 0; i--) {
-        const p = parts[i]; p.t += dt;
-        if (p.t > p.life) { parts.splice(i, 1); continue; }
-        p.vy += p.grav * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
-        g.save(); g.globalAlpha = Math.max(0, 1 - p.t / p.life); g.fillStyle = p.c;
-        g.translate(p.x, p.y); g.rotate(p.rot); g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); g.restore();
-      }
-      if (parts.length) raf = requestAnimationFrame(frame); else { raf = null; g.clearRect(0, 0, W, H); }
+      const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt;
+      update(dt); draw(); hitA = false;
+      raf = root.hidden ? null : requestAnimationFrame(frame);
     }
-    const rnd = (a, b) => a + Math.random() * (b - a);
-    function spark(x, y) {
-      for (let i = 0; i < 2; i++) add({ x, y, vx: rnd(-40, 40), vy: rnd(-60, 10), grav: 140, w: 3, h: 3, rot: 0, vr: 0, t: 0, life: rnd(.35, .7), c: COLORS[Math.floor(Math.random() * COLORS.length)] });
+    function press(k, v) {
+      if (v && !keys[k]) { if (k === 'a') hitA = true; else if (DIRS[k] && scene === 'snake' && dirQ.length < 2) dirQ.push(k); }
+      keys[k] = v;
     }
-    function confetti(x, y) {
-      for (let i = 0; i < 110; i++) {
-        const a = rnd(-Math.PI, 0), s = rnd(160, 420);
-        add({ x, y, vx: Math.cos(a) * s * rnd(.4, 1), vy: Math.sin(a) * s, grav: 420, w: rnd(4, 7), h: rnd(6, 11), rot: rnd(0, 6.3), vr: rnd(-8, 8), t: 0, life: rnd(1.6, 2.8), c: COLORS[Math.floor(Math.random() * COLORS.length)] });
-      }
+    root.querySelectorAll('[data-k]').forEach((b) => {
+      const k = b.dataset.k;
+      const up = () => { press(k, false); b.classList.remove('on'); };
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); press(k, true); b.classList.add('on'); });
+      b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
+      b.addEventListener('contextmenu', (e) => e.preventDefault());
+    });
+    const KM = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', w: 'up', a: 'left', s: 'down', d: 'right', 1: 'a', 2: 'b', x: 'a', k: 'a', ' ': 'a', Enter: 'a', y: 'b', z: 'b', c: 'b', j: 'b' };
+    function onKey(e) {
+      if (root.hidden) return;
+      if (e.key === 'Escape') { close(); return; }
+      const k = KM[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+      if (!k) return;
+      e.preventDefault(); press(k, e.type === 'keydown');
     }
-    if (!reduced && matchMedia('(pointer: fine)').matches) {
-      let lastX = -1, lastY = -1;
-      addEventListener('pointermove', (e) => {
-        if (Math.hypot(e.clientX - lastX, e.clientY - lastY) < 14) return;
-        lastX = e.clientX; lastY = e.clientY; spark(e.clientX, e.clientY);
-      }, { passive: true });
+    document.addEventListener('keydown', onKey); document.addEventListener('keyup', onKey);
+    function fit() { root.style.setProperty('--u', (cv.clientWidth / W) + 'px'); }
+    window.addEventListener('resize', () => { if (!root.hidden) fit(); });
+    function open() {
+      root.hidden = false; document.documentElement.style.overflow = 'hidden';
+      fit(); start();
+      try { $('gb-screen').focus({ preventScroll: true }); } catch (e) {}
+      if (raf == null) { last = performance.now(); raf = requestAnimationFrame(frame); }
     }
-    return { spark, confetti };
+    function close() {
+      if (raf != null) { cancelAnimationFrame(raf); raf = null; }
+      root.hidden = true; document.documentElement.style.overflow = '';
+      lines = []; dlg.hidden = true; banner.hidden = true; scene = 'off';
+      Object.keys(keys).forEach((k) => { keys[k] = false; });
+    }
+    $('gb-close').addEventListener('click', close);
+    return { open, close };
   })();
 
   // ---------- Hintergrund-Arcade (Canvas, komplett stumm) ----------
@@ -1337,11 +1938,6 @@
       '.kkkkkkkkkkwwwwkkkkkkkkk',
       '..ttGGtt.........ttGGtt.',
       '..ttGGtt.........ttGGtt.',
-    ];
-    const BIGPALM = [
-      '.......gg.gg........', '....gg..ggg..gg.....', '..gg...ggggg...gg...', '.g....ggg.ggg....g..', '......gg...gg.......',
-      '.....gg.....gg......', '........mm..........', '........mm..........', '........mm..........', '.......mm...........',
-      '.......mm...........', '......mm............', '......mm............', '.....mm.............', '.....mm.............', '....mmm.............',
     ];
     const PALM = [
       '....gg..gg....', '..gg..gg..gg..', '.g...gggg...g.', '....gg..gg....', '......mm......',
@@ -1375,7 +1971,7 @@
     }
     const S = {
       f: sprite(FERRARI, PAL), p: [sprite(POLICE(0), PAL), sprite(POLICE(1), PAL)],
-      palm: sprite(PALM, { g: '#1E8F7E', m: '#3A2B5C' }), bigpalm: sprite(BIGPALM, { g: '#0F5A50', m: '#1C1230' }),
+      palm: sprite(PALM, { g: '#1E8F7E', m: '#3A2B5C' }),
       heli: [sprite(HELI(0), PAL), sprite(HELI(1), PAL)],
       fl: [sprite(FLAMINGO(0), PAL), sprite(FLAMINGO(1), PAL)],
       plane: sprite(PLANE, PAL), bike: sprite(BIKE, PAL),
@@ -1511,14 +2107,6 @@
       for (let i = palms.length - 1; i >= 0; i--) {
         const p = palms[i]; p.x -= p.speed * dt; drawSprite(S.palm, p.x, p.y, p.scale, false);
         if (p.x < -PALM[0].length * p.scale) palms.splice(i, 1);
-      }
-      // Große Palmen vorne an den Rändern (Desktop), leichtes Wiegen
-      if (W >= 900) {
-        const sc = Math.round(Math.min(9, W / 160)), pw = 20 * sc, ph = 16 * sc, sway = Math.sin(T * .7) * .035;
-        [[36, 1], [W - pw - 36, -1]].forEach(([px, dir]) => {
-          g.save(); g.translate(px + 7 * sc, H - 8); g.rotate(sway * dir); g.globalAlpha = .92;
-          drawSprite(S.bigpalm, -7 * sc, -ph, sc, dir < 0); g.restore();
-        });
       }
       // Flügelschlag / Blaulicht-Takt
       flapT += dt; if (flapT > .16) { flapT = 0; flapF ^= 1; }
