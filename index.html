@@ -1394,9 +1394,9 @@
     hall: {
       intro: ['Du bist drin. Aber welche Wohnung gehört Paul?', 'Drei Türen, keine Klingelschilder. Und die Kraft der Schaumigen lässt nach.', 'Dann eben alle aufbrechen.'],
       order: ['Zu stabil. Nimm erst die Tür davor.'],
-      snake: ['Tür 2 fliegt auf.', 'Falsche Wohnung. Eine Spielhalle. In der Ecke blinkt ein Automat: BETRUNKENE SCHLANGE.', 'Sammle 15 Schaumige. Steuerkreuz = lenken. Nicht gegen die Wand, nicht in dich selbst.'],
+      snake: ['Tür 2 fliegt auf.', 'Falsche Wohnung. Eine Spielhalle. In der Ecke blinkt ein Automat: BETRUNKENE SCHLANGE.', 'Sammle 10 Schaumige. Steuerkreuz = lenken. Nicht gegen die Wand, nicht in dich selbst.'],
       crash: ['Rumms. Die Schlange hat sich verschätzt.', 'Der Automat wirft dich raus. Zurück vor Tür 2.'],
-      snakeWin: ['15 Schaumige! Die Schlange liegt selig unterm Automaten.', 'Zurück in den Gang.'],
+      snakeWin: ['10 Schaumige! Die Schlange liegt selig unterm Automaten.', 'Zurück in den Gang.'],
       // Tür 3 führt in den Raum voller Alkoholfreier, siehe STORY.dry
     },
     office: {
@@ -1425,8 +1425,8 @@
     let cutT = 0, cutSaid = false;
     const SHOP = 221, DOORS = [30, 80, 130], ROOM_W = 320, FRIDGE = 298, DESKS = [70, 125, 180, 235];
     let place = 'street', done = 0, ens = [], atkCd = 0, cleared = false;
-    // Betrunkene Schlange: Feld 20 x 16 Kästchen, Ziel 15 Schaumige, bei Crash zurück vor Tür 2
-    const GW = 20, GH = 16, CELL = 8, TOP = 16, GOAL = 15, DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+    // Betrunkene Schlange: Feld 20 x 16 Kästchen, Ziel 10 Schaumige, bei Crash zurück vor Tür 2
+    const GW = 20, GH = 16, CELL = 8, TOP = 16, GOAL = 10, DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
     let S = { body: [[6, 8]], dir: [1, 0], beer: [12, 8], n: 0, acc: 0 }, dirQ = [];
 
     // Kulisse (fest, damit die Straße bei jedem Start gleich aussieht)
